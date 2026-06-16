@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BreathSafe - ML Based Air Health Risk Assessment System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="bg-blur-ambient"></div>
+    
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fa-solid fa-wind logo-icon"></i>
+                <span class="logo-text">Breath<span class="highlight">Safe</span></span>
+                <span class="ai-badge">ML System</span>
+            </div>
+            <div class="header-desc">
+                <span>ML Based Air Health Risk Assessment System</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="live-telemetry-container">
+        <div class="telemetry-header">
+            <h3><i class="fa-solid fa-satellite-dish pulse-animation" style="color: #60a5fa;"></i> Active City Telemetry</h3>
+            <span class="telemetry-subtext"><span class="telemetry-dot-live pulse-animation"></span> Live updates simulated from station feeds</span>
+        </div>
+        <div class="city-cards-grid">
+            <div class="city-card glass-panel" data-city="delhi">
+                <div class="city-card-header">
+                    <span class="city-name">Delhi</span>
+                    <span class="live-tag">LIVE</span>
+                </div>
+                <div class="city-card-body">
+                    <span class="city-aqi" id="telemetry-delhi-aqi">--</span>
+                    <div class="city-status-indicator">
+                        <span class="indicator-dot" id="telemetry-delhi-dot"></span>
+                        <span class="indicator-label" id="telemetry-delhi-label">--</span>
+                    </div>
+                </div>
+            </div>
+            <div class="city-card glass-panel" data-city="mumbai">
+                <div class="city-card-header">
+                    <span class="city-name">Mumbai</span>
+                    <span class="live-tag">LIVE</span>
+                </div>
+                <div class="city-card-body">
+                    <span class="city-aqi" id="telemetry-mumbai-aqi">--</span>
+                    <div class="city-status-indicator">
+                        <span class="indicator-dot" id="telemetry-mumbai-dot"></span>
+                        <span class="indicator-label" id="telemetry-mumbai-label">--</span>
+                    </div>
+                </div>
+            </div>
+            <div class="city-card glass-panel" data-city="bengaluru">
+                <div class="city-card-header">
+                    <span class="city-name">Bengaluru</span>
+                    <span class="live-tag">LIVE</span>
+                </div>
+                <div class="city-card-body">
+                    <span class="city-aqi" id="telemetry-bengaluru-aqi">--</span>
+                    <div class="city-status-indicator">
+                        <span class="indicator-dot" id="telemetry-bengaluru-dot"></span>
+                        <span class="indicator-label" id="telemetry-bengaluru-label">--</span>
+                    </div>
+                </div>
+            </div>
+            <div class="city-card glass-panel" data-city="pune">
+                <div class="city-card-header">
+                    <span class="city-name">Pune</span>
+                    <span class="live-tag">LIVE</span>
+                </div>
+                <div class="city-card-body">
+                    <span class="city-aqi" id="telemetry-pune-aqi">--</span>
+                    <div class="city-status-indicator">
+                        <span class="indicator-dot" id="telemetry-pune-dot"></span>
+                        <span class="indicator-label" id="telemetry-pune-label">--</span>
+                    </div>
+                </div>
+            </div>
+            <div class="city-card glass-panel" data-city="jaipur">
+                <div class="city-card-header">
+                    <span class="city-name">Jaipur</span>
+                    <span class="live-tag">LIVE</span>
+                </div>
+                <div class="city-card-body">
+                    <span class="city-aqi" id="telemetry-jaipur-aqi">--</span>
+                    <div class="city-status-indicator">
+                        <span class="indicator-dot" id="telemetry-jaipur-dot"></span>
+                        <span class="indicator-label" id="telemetry-jaipur-label">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="dashboard-container">
+        <!-- LEFT: Inputs panel -->
+        <section class="panel glass-panel" id="inputs-panel">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-sliders header-icon"></i> Environmental Factors</h2>
+                <p>Adjust environmental and meteorological inputs to simulate conditions.</p>
+            </div>
+            
+            <form id="prediction-form">
+                <div class="inputs-grid">
+                    <!-- Sliders -->
+                    <div class="form-group">
+                        <label for="temperature">
+                            <span><i class="fa-solid fa-temperature-half icon"></i> Temperature (°C)</span>
+                            <span class="value-display" id="temp-val">22</span>
+                        </label>
+                        <input type="range" id="temperature" name="temperature" min="-10" max="45" value="22" step="1" class="custom-slider">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="humidity">
+                            <span><i class="fa-solid fa-droplet icon"></i> Humidity (%)</span>
+                            <span class="value-display" id="humid-val">50</span>
+                        </label>
+                        <input type="range" id="humidity" name="humidity" min="10" max="100" value="50" step="1" class="custom-slider">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wind_speed">
+                            <span><i class="fa-solid fa-wind-warning icon"></i> Wind Speed (km/h)</span>
+                            <span class="value-display" id="wind-val">12</span>
+                        </label>
+                        <input type="range" id="wind_speed" name="wind_speed" min="0" max="40" value="12" step="1" class="custom-slider">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="traffic_density">
+                            <span><i class="fa-solid fa-car-side icon"></i> Traffic Density (veh/min)</span>
+                            <span class="value-display" id="traffic-val">45</span>
+                        </label>
+                        <input type="range" id="traffic_density" name="traffic_density" min="0" max="200" value="45" step="5" class="custom-slider">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="industrial_proximity">
+                            <span><i class="fa-solid fa-industry icon"></i> Industrial Proximity (km)</span>
+                            <span class="value-display" id="industry-val">8</span>
+                        </label>
+                        <input type="range" id="industrial_proximity" name="industrial_proximity" min="0.5" max="20" value="8" step="0.5" class="custom-slider">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="solar_radiation">
+                            <span><i class="fa-solid fa-sun icon"></i> Solar Radiation (W/m²)</span>
+                            <span class="value-display" id="solar-val">300</span>
+                        </label>
+                        <input type="range" id="solar_radiation" name="solar_radiation" min="0" max="1000" value="300" step="25" class="custom-slider">
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <div class="panel-header profile-header">
+                    <h2><i class="fa-solid fa-user-shield header-icon"></i> Personal Health Profile</h2>
+                    <p>Enter details to customize health recommendations.</p>
+                </div>
+
+                <div class="profile-grid">
+                    <div class="form-group dropdown-group">
+                        <label for="age_group">Age Group</label>
+                        <select id="age_group" name="age_group" class="custom-select">
+                            <option value="adult" selected>Adult (18-64)</option>
+                            <option value="child">Child (0-17)</option>
+                            <option value="elderly">Elderly (65+)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group dropdown-group">
+                        <label for="condition">Pre-existing Condition</label>
+                        <select id="condition" name="condition" class="custom-select">
+                            <option value="none" selected>None</option>
+                            <option value="asthma">Asthma / Respiratory</option>
+                            <option value="cardiovascular">Cardiovascular Disease</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group dropdown-group">
+                        <label for="activity">Planned Activity</label>
+                        <select id="activity" name="activity" class="custom-select">
+                            <option value="indoor" selected>Indoor Work/Study</option>
+                            <option value="commute">Daily Transit/Commuting</option>
+                            <option value="sports">Outdoor Sports/Exertion</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-glow" id="btn-predict">
+                    <span><i class="fa-solid fa-brain"></i> Predict Air Quality & Get Advice</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- RIGHT: Results & Insights -->
+        <section class="results-column">
+            <!-- AQI Gauge & Particle canvas -->
+            <div class="results-grid">
+                <div class="panel glass-panel aqi-card">
+                    <div class="aqi-header">
+                        <h3>Predicted Air Quality</h3>
+                        <span class="badge" id="pm25-badge">PM2.5: -- µg/m³</span>
+                    </div>
+                    <div class="gauge-wrapper">
+                        <!-- SVG Semi-circle gauge -->
+                        <svg class="gauge" viewBox="0 0 100 50">
+                            <!-- Background Arc -->
+                            <path class="gauge-bg" d="M 10 45 A 35 35 0 0 1 90 45" fill="none" stroke-width="8" />
+                            <!-- Filled Arc (animated via JS) -->
+                            <path class="gauge-fill" id="gauge-fill-arc" d="M 10 45 A 35 35 0 0 1 90 45" fill="none" stroke-width="8" stroke-dasharray="125.6" stroke-dashoffset="125.6" />
+                        </svg>
+                        <div class="gauge-content">
+                            <span class="aqi-value" id="aqi-value">--</span>
+                            <span class="aqi-label">AQI</span>
+                        </div>
+                    </div>
+                    <div class="aqi-status" id="aqi-status">
+                        <h3 id="aqi-category">Calibrating...</h3>
+                        <p id="aqi-desc">Please input environmental values and press Predict.</p>
+                    </div>
+                </div>
+
+                <!-- Particle simulation card -->
+                <div class="panel glass-panel simulation-card">
+                    <div class="sim-header">
+                        <h3>Ambient Particle Simulation</h3>
+                        <p>Visualizing predicted PM2.5 particle density and dispersion speed.</p>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="particle-canvas"></canvas>
+                        <div class="canvas-overlay-text" id="canvas-status">Model Ready</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Advisor card -->
+            <div class="panel glass-panel advice-card" id="advice-panel">
+                <div class="advice-header">
+                    <div class="ai-avatar">
+                        <i class="fa-solid fa-notes-medical"></i>
+                    </div>
+                    <div>
+                        <h3>BreathSafe Health Advisor</h3>
+                        <span class="subtext">Dynamic Predictive Insights</span>
+                    </div>
+                </div>
+                
+                <div class="advice-body">
+                    <!-- Tab Content -->
+                    <div class="advice-section">
+                        <h4><i class="fa-solid fa-heart-pulse icon-accent"></i> Personalized Health Insight</h4>
+                        <p id="ai-insight-text" class="fade-text">Input values and press predict to generate personalized insights.</p>
+                    </div>
+
+                    <div class="advice-section">
+                        <h4><i class="fa-solid fa-person-running icon-accent"></i> Activity Plan Impact</h4>
+                        <p id="activity-guideline-text" class="fade-text">Activity-specific recommendations will appear here.</p>
+                    </div>
+
+                    <div class="advice-section">
+                        <h4><i class="fa-solid fa-shield-virus icon-accent"></i> Recommended Protective Actions</h4>
+                        <ul id="protective-actions-list" class="fade-list">
+                            <li>Ensure environmental readings are input correctly.</li>
+                            <li>Recommendations adapt based on respiratory history, age, and location.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- HISTORICAL LOG SECTION -->
+    <section class="history-section">
+        <div class="panel glass-panel history-panel">
+            <div class="panel-header flex-header">
+                <div>
+                    <h2><i class="fa-solid fa-chart-line header-icon"></i> Simulation History</h2>
+                    <p>Track predicted AQI levels across your various simulation setups.</p>
+                </div>
+                <button class="btn btn-secondary btn-small" id="clear-history">
+                    <i class="fa-solid fa-trash"></i> Clear History
+                </button>
+            </div>
+            <div class="history-content">
+                <div class="chart-container">
+                    <canvas id="history-chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <p>&copy; 2026 BreathSafe. Built to support global environmental monitoring.</p>
+    </footer>
+
+    <!-- CHAT FLOATING WIDGET -->
+    <div class="chat-widget" id="chat-widget">
+        <!-- Chat Toggle Button -->
+        <button class="chat-toggle" id="chat-toggle" aria-label="Open chat assistant">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span class="chat-badge-dot pulse-animation"></span>
+        </button>
+
+        <!-- Chat Panel -->
+        <div class="chat-panel glass-panel" id="chat-panel">
+            <div class="chat-header">
+                <div class="chat-avatar">
+                    <i class="fa-solid fa-comments"></i>
+                    <span class="active-dot"></span>
+                </div>
+                <div class="chat-title-info">
+                    <h4>BreathSafe Assistant</h4>
+                    <span>Active Advisor Simulation</span>
+                </div>
+                <button class="chat-close" id="chat-close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="chat-messages" id="chat-messages">
+                <div class="message ai-message">
+                    <div class="msg-bubble">
+                        Hello! I am the BreathSafe Health Advisor. Once you generate a prediction, you can ask me specific questions about your customized AQI details here!
+                    </div>
+                </div>
+            </div>
+
+            <form class="chat-input-area" id="chat-form">
+                <input type="text" id="chat-input" placeholder="Ask about workouts, masks, windows..." required autocomplete="off">
+                <button type="submit" class="chat-send-btn" aria-label="Send message">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main JavaScript App -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
